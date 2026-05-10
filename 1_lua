@@ -1,0 +1,50 @@
+local Flux = loadstring(game:HttpGet("https://raw.githubusercontent.com/dawid-scripts/Fluent/master/main.lua"))()
+
+local Window = Flux:CreateWindow({
+    Title = "Admin_lua | EXODUS",
+    SubTitle = "by Admin_lua",
+    TabWidth = 160,
+    Size = UDim2.fromOffset(580, 460),
+    Acrylic = true, -- Dito yung "blur" effect na parang Exodus
+    Theme = "Dark",
+    MinimizeKey = Enum.KeyCode.LeftControl
+})
+
+local Tabs = {
+    Main = Window:AddTab({ Title = "Combat", Icon = "sword" }),
+    Settings = Window:AddTab({ Title = "Settings", Icon = "settings" })
+}
+
+-- COMBAT FEATURES
+Tabs.Main:AddToggle("AutoParry", {Title = "Auto Parry (Exodus Logic)", Default = false})
+Tabs.Main:AddSlider("Reach", {
+    Title = "Hitbox Reach",
+    Description = "Palakihin ang abot ng tira",
+    Default = 5,
+    Min = 1,
+    Max = 50,
+    Rounding = 1,
+    Callback = function(Value)
+        _G.Reach = Value
+    end
+})
+
+-- SPEED BYPASS
+Tabs.Main:AddSlider("Speed", {
+    Title = "Exodus Speed",
+    Default = 16,
+    Min = 16,
+    Max = 300,
+    Rounding = 0,
+    Callback = function(Value)
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
+    end
+})
+
+Window:SelectTab(1)
+
+Flux:Notify({
+    Title = "Exodus Loaded",
+    Content = "Friendly_ball_lua is now active, Admin.",
+    Duration = 5
+})
